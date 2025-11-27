@@ -1,0 +1,8 @@
+pydantic-settings
+redis>=3.0.0
+celery[redis]
+flower
+sentry-sdk[fastapi]
+transformers[onnx]
+onnxruntime
+numpy==1.24.2

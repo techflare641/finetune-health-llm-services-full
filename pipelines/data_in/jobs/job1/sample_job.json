@@ -1,0 +1,50 @@
+{
+  "json_strings": [
+    {
+      "id": "PubMed_Update20230712_JSON_PMC10259288.json",
+      "file_name": "PMC10259288.json",
+      "last_modified": "2023-07-13 10:38:15+00:00",
+      "dataset": "pubmed_split",
+      "data_source": "s3",
+      "elastic_index": "dataset_pubmed_split",
+      "text_field": "text",
+      "s3_path": "PubMed/",
+      "s3_file_path": "PubMed/Update20230712/JSON/PMC10259288.json"
+    },
+    {
+      "id": "PubMed_Update20230712_JSON_PMC10259289.json",
+      "file_name": "PMC10259289.json",
+      "last_modified": "2023-07-13 10:37:24+00:00",
+      "dataset": "pubmed_split",
+      "data_source": "s3",
+      "elastic_index": "dataset_pubmed_split",
+      "text_field": "text",
+
+      "s3_path": "PubMed/",
+      "s3_file_path": "PubMed/Update20230712/JSON/PMC10259289.json"
+    },
+    {
+      "id": "PubMed_Update20230712_JSON_PMC10259291.json",
+      "file_name": "PMC10259291.json",
+      "last_modified": "2023-07-13 10:37:44+00:00",
+      "dataset": "pubmed_split",
+      "data_source": "s3",
+      "elastic_index": "dataset_pubmed_split",
+      "text_field": "text",
+      "s3_path": "PubMed/",
+      "s3_file_path": "PubMed/Update20230712/JSON/PMC10259291.json"
+    },
+    {
+      "id": "PubMed_Update20230712_JSON_PMC10259300.json",
+      "file_name": "PMC10259300.json",
+      "last_modified": "2023-07-13 10:37:31+00:00",
+      "dataset": "pubmed_split",
+      "data_source": "s3",
+      "elastic_index": "dataset_pubmed_split",
+      "text_field": "text",
+      "s3_path": "PubMed/",
+      "s3_file_path": "PubMed/Update20230712/JSON/PMC10259300.json"
+    }
+  ]
+}
+

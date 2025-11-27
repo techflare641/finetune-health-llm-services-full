@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  reranker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "7997:7997"
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+    restart: unless-stopped

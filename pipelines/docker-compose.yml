@@ -1,0 +1,132 @@
+version: '3.8'
+
+services:
+  pipelines-ingestor:
+    build: .
+    image: pipelines-ingestor
+    ports:
+      - "8083:8000"
+      - "4040:4040"
+      - "8080:8080"
+    env_file:
+      - ./.env.dev
+    volumes:
+      - ./.env.dev:/app/.env.dev
+      - ./app:/app
+      - /app/data:/app/data
+      - models-data:/app/models
+    command: tail -f /dev/null
+    networks:
+      - elastic_network
+
+  elastic:
+    image: bitnami/elasticsearch:8.9.0
+    ports:
+      - "9201:9200"
+    environment:
+      - ELASTICSEARCH_ADVERTISED_HOSTNAME=elastic
+    networks:
+      - elastic_network
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.9.1
+    ports:
+      - "5601:5601"
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elastic:9200
+    depends_on:
+      - elastic
+    networks:
+      - elastic_network
+
+  redis:
+    hostname: redis
+    image: redis:7.0.8-bullseye
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: ["redis-server", "--appendonly", "yes"]
+    networks:
+      - elastic_network
+
+  worker:
+    image: pipelines-ingestor
+    restart: always
+    env_file:
+      - ./.env.dev
+    deploy:
+      replicas: 1
+    volumes:
+      - ./app:/app
+    command: python3 meta_analysis/worker.py
+    depends_on:
+      - pipelines-ingestor
+      - redis
+    networks:
+      - elastic_network
+
+  dashboard:
+    image: pipelines-ingestor
+    container_name: chatbot-queue-dashboard
+    ports:
+      - "9181:9181"
+    command: celery -A meta_analysis.celery_config.app flower --port=9181
+    depends_on:
+      - pipelines-ingestor
+      - redis
+    networks:
+      - elastic_network
+
+  postgres:
+    image: postgres:latest
+    environment:
+      POSTGRES_USER: llm_services
+      POSTGRES_PASSWORD: llm_services
+      POSTGRES_DB: llm_services
+    ports:
+      - "5432:5432"
+    networks:
+      - elastic_network
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  embedding:
+    build:
+      context: ../embedding
+      dockerfile: Dockerfile
+    environment:
+      - PYTHONPATH=/app
+    restart: unless-stopped
+    networks:
+      - elastic_network
+
+  llm-services-search:
+    build: .
+    image: pipelines-ingestor
+    container_name: llm-services-search
+    env_file:
+      - .env.dev
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./app:/app
+      - mesh-data:/app/data/mesh
+    networks:
+      - elastic_network
+    depends_on:
+      - elastic
+      - redis
+      - postgres
+    command: sh -c "sleep 20 && python3 run.py search"  
+
+
+networks:
+  elastic_network:
+    driver: bridge
+
+volumes:
+    redis_data:
+    postgres-data:
+    mesh-data:  
+    models-data:

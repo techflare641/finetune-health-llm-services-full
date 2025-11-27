@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+pydantic==1.10.11
+pyspark==3.4.1
+spark-nlp-display==5.0
+requests
+html2text
+sentry-sdk[fastapi]
+SQLAlchemy==2.0.32
+psycopg2-binary==2.9.9

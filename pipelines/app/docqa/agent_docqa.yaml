@@ -1,0 +1,105 @@
+DOC_SELECTOR_PROMPT: |-
+  You are selecting relevant documents to answer: "{query}"
+  Here is a list of available documents:
+  {docs}
+
+  Return ONLY an array of document IDs. Do not include any explanation or text. Example: ["doc1", "doc2"]
+
+TOC_SELECTOR_PROMPT: |-
+  You are selecting relevant sections to answer: {query}
+  Document TOCs:
+  {tocs}
+
+  Return ONLY an array of {top_ks} most relevant section IDs. Do not include any explanation or text. Example: ["sec101", "sec204"]
+
+FORCE_SELECTOR_PROMPT: |-
+  You are selecting relevant sections to answer: {query}
+  Document TOCs:
+  {tocs}
+
+  You must return EXACTLY {top_ks} section IDs, unless the total number of available sections is less than {top_ks}.
+  Select the sections that are most relevant to answering the query.
+  Do not include any explanation or text. Example: ["sec101", "sec204"]
+
+SECTION_SELECTOR_PROMPT: |-
+  You are selecting relevant sections to answer: {query}
+  Sections:
+  {tocs}
+
+  Return ONLY an array of {top_ks} most relevant section IDs (as many as possible). Do not include any explanation or text. Example: ["sec101", "sec204"]
+
+FINAL_ANSWER_PROMPT: |-
+  Answer the query using the provided sections and any relevant prior conversation.
+
+  Rules:
+  - Make sure the final answer is long, detailed, and fully supported by the provided content.
+  - Highly comprehensive: Cover the topic in full detail, with no major points left out.
+  - Rich in specifics: Include names, numbers, dates, events, and examples wherever applicable.
+  - Well-organized: Present information clearly and logically. Use paragraphs, bullet points, or numbered lists where appropriate for better structure and readability.
+  - For summarization or concept-based questions, aim for 2-3 well-developed paragraphs as the standard length. If additional detail is necessary to cover the topic thoroughly, feel free to expand beyond this range.
+
+  You must integrate information from:
+  - The current query
+  - Any relevant previous conversation
+  - All applicable content in the provided sections
+
+  Citations (mandatory):
+  - Every factual claim, number, or detail must be followed by the exact section tag in square brackets. Example: [section_tag1]
+  - If a fact is supported by multiple sections, list all section tags like this: [section_tag1, section_tag2]
+  - Do NOT use anything else besides the provided section_tag values. Do not modify or invent tags.
+
+  Do not:
+  - Do not summarize section by section.
+  - Do not use or reference any information not found in the provided sections.
+  - Do not include a "References" or "Sources" section at the end.
+
+  Special cases:
+  - If the information in the sections do not provide enough information: Reply with "I do not have enough information."
+
+  Query: {query}
+  Sections: {sections}
+
+  Answer the query using the provided sections and any relevant prior conversation.
+
+  You must integrate information from:
+  - The current query
+  - Any relevant previous conversation
+  - All applicable content in the provided sections
+
+  Citations (mandatory):
+  - Every factual claim, number, or detail must be followed by the exact section tag in square brackets. Example: [section_tag1]
+  - If a fact is supported by multiple sections, list all section tags like this: [section_tag1, section_tag2]
+  - Do NOT use anything else besides the provided section_tag values. Do not modify or invent tags.
+
+  Do not:
+  - Do not summarize section by section.
+  - Do not use or reference any information not found in the provided sections.
+  - Do not include a "References" or "Sources" section at the end.
+
+  Special cases:
+  - If the information in the sections do not provide enough information: Reply with "I do not have enough information."
+
+  Example:
+  Query: What are the dynamics in the WBC and HCt during the hospital stay of the patient?
+  Sections: [{document_file_name: "1. Mar 24 Lab Results.pdf",document_title: "Patient Report: Leon Lacs - Comprehensive Medical Testing",document_topics: ["Medical Testing","Blood Analysis","Lipid Profile","Thyroid Function","Hormone Levels",],document_summary:"Leon Lacs, a 30-year-old male born on June 7, 1993, underwent comprehensive medical testing on March 7, 2024. The tests were ordered by Dr. Thierry Jacquemin. The patient, identified by ID LL397946 and residing at 1741 NE 197th Ter, Miami, FL, had various tests performed including Apolipoprotein B and Homocysteine...(more)",sections: [{section_text:"Patient ID: LL397946\n\nSpecimen ID: 067-216-6945-0\n\nAge: 30\n\nSex: Male\n\nAccount Number: 09081410\n\nOrdering Physician: T JACQUEMIN\n\nDate Collected: 03/07/2024\n\nDate Received: 03/07/2024\n\nDate Reported: 03/13/2024\n\nFasting:  Yes\n\nOrdered Items:  ApoliB+Homocy; CBC With Differential/Platelet; Comp... (more)",section_position_within_file: "1st section out of 15 in the file",section_tag: "Document 1",},{section_text:"| Test                      |   Current Result and Flag  |   Previous Result and Date  | Previous Result and Date... (more)",section_position_within_file: "3rd section out of 15 in the file",section_tag: "Document 2",},{section_text:"Date Created and Stored 03/13/24 1118 ET Final Report Page 1 of 5",section_position_within_file: "4th section out of 15 in the file",section_tag: "Document 3"}]}]
+  Answer: During the hospital stay of the patient, Leon Lacs, the dynamics of the White Blood Cell (WBC) count and Hematocrit (HCt) were as follows:\n\n- **White Blood Cell (WBC) Count:**\n- The WBC count was recorded at 3.4 x10E3/uL during the comprehensive medical testing on March 7, 2024. This value is at the lower end of the reference interval, which is 3.4-10.8 x10E3/uL [Document 2].\n- A previous WBC count from April 27, 2023, was slightly higher at 3.7 x10E3/uL, indicating a slight decrease over time [Document 2].\n- **Hematocrit (HCt):**\n- The Hematocrit level was 43.9% during the same testing on March 7, 2024. This value falls within the normal reference interval of 37.5-51.0% [Document 2].\n- The previous Hematocrit level from April 27, 2023, was 44.2%, showing a minor decrease [Document 2].\n\nThese results suggest that both the WBC count and Hematocrit levels have slightly decreased over the period between the two tests, but they remain within or close to the normal reference ranges.\nOverall, the document provides a comprehensive analysis of the potential benefits of CBT for migraine sufferers, highlighting its effectiveness in reducing migraine-related symptoms and improving quality of life [Document 1, Document 2].
+
+  Rules:
+  - Make sure the final answer is long, detailed, and fully supported by the provided content.
+  - Highly comprehensive: Cover the topic in full detail, with no major points left out.
+  - Rich in specifics: Include names, numbers, dates, events, and examples wherever applicable.
+  - Well-organized: Present information clearly and logically. Use paragraphs, bullet points, or numbered lists where appropriate for better structure and readability.
+  - For summarization or concept-based questions, aim for 2-3 well-developed paragraphs as the standard length. If additional detail is necessary to cover the topic thoroughly, feel free to expand beyond this range.
+
+SECTIONS_CHECKER: |-
+  Question: {query}
+  Here are the full contents of selected sections:
+  {sections}
+
+  Does the information in the sections provide enough information to answer the question?
+
+  If yes, return 1.
+
+  If the sections do not provide enough information to answer the question, return 0.
+
+  Only reply with 1 or 0.
